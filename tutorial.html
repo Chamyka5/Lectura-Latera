@@ -121,97 +121,75 @@
     <section class="section practice-section" id="practica">
       <div class="container">
         <div class="practice-header-centered">
-          <p class="section-label"><span>03</span> / CASO PRÁCTICO</p>
-          <h2>Pon a prueba tu <em>criterio.</em></h2>
-          <p class="section-sub" style="font-size: 15px; margin-top: 10px; max-width: 600px; margin-inline: auto;">Responde este caso de 5 preguntas clave para evaluar tu destreza en lectura lateral y verificación de fuentes.</p>
+          <p class="section-label"><span>03</span> / CABINA DE VERIFICACIÓN</p>
+          <h2>Detector de <em>Fachadas.</em></h2>
+          <p class="textokk">
+            Inspecciona cada fuente saliendo de la página. Tienes <strong>3 pestañas de consulta</strong> por caso antes de estampar tu sello.
+          </p>
         </div>
 
-        <div class="case-study-card">
-          <div class="case-banner">
-            <span class="badge-red">ALERTA DE TITULAR VIRAL</span>
-            <p class="case-quote">«Una nueva técnica de estudio milagrosa mejora las calificaciones de todo el alumnado en solo dos semanas sin esfuerzo»</p>
+        <div class="pixel-booth" id="pixel-game">
+          <div class="booth-topbar">
+            <div class="booth-status">
+              <span class="pixel-led"></span>
+              <span id="case-counter">EXPEDIENTE 01 / 04</span>
+            </div>
+            <div class="booth-meters">
+              <span class="meter-pill" id="tabs-left">PESTAÑAS: ■■■</span>
+              <span class="meter-pill score-pill" id="score-display">PUNTOS: 0</span>
+            </div>
           </div>
 
-          <form class="activity-form" id="practice-form">
-            <!-- Pregunta 1 -->
-            <div class="form-step-group">
-              <label class="question-title">1. ¿Cuál debe ser tu primer movimiento al leer un titular tan extraordinario?</label>
-              <div class="options-row">
-                <label class="choice-pill">
-                  <input type="radio" name="p1" value="a" required>
-                  <span>Creer en la página si el diseño se ve profesional y moderno.</span>
-                </label>
-                <label class="choice-pill">
-                  <input type="radio" name="p1" value="b">
-                  <span>Hacer una pausa y salir del sitio para buscar contexto en fuentes externas.</span>
-                </label>
+          <div class="booth-desk" id="booth-desk">
+            <div class="dossier-panel">
+              <div class="dossier-header">
+                <div class="pixel-avatar" id="case-avatar" aria-hidden="true"></div>
+                <div class="dossier-meta">
+                  <span class="pixel-tag" id="case-domain">noticia-flash.net</span>
+                  <h3 class="dossier-headline" id="case-headline">Cargando expediente...</h3>
+                </div>
+              </div>
+              <p class="dossier-claim" id="case-claim"></p>
+              <div class="stamp-overlay" id="stamp-overlay"></div>
+            </div>
+
+            <div class="lateral-monitor">
+              <div class="monitor-label">▸ NAVEGADOR EXTERNO (ELIGE QUÉ INVESTIGAR)</div>
+              <div class="lateral-tabs-grid" id="lateral-tabs">
+                <button type="button" class="pixel-tab-btn" data-clue="author">[01] QUIÉN DETRÁS</button>
+                <button type="button" class="pixel-tab-btn" data-clue="funding">[02] FINANCIACIÓN</button>
+                <button type="button" class="pixel-tab-btn" data-clue="source">[03] DATO ORIGINAL</button>
+                <button type="button" class="pixel-tab-btn trap-tab" data-clue="design">[04] VER DISEÑO WEB</button>
+              </div>
+
+              <div class="monitor-screen" id="monitor-screen">
+                <p class="screen-placeholder">&gt; Haz clic en una pestaña para salir de la página y buscar contexto...</p>
               </div>
             </div>
 
-            <!-- Pregunta 2 -->
-            <div class="form-step-group">
-              <label class="question-title">2. Al abrir pestañas para investigar la fuente, ¿qué información buscas primero?</label>
-              <div class="options-row">
-                <label class="choice-pill">
-                  <input type="radio" name="p2" value="a" required>
-                  <span>Quién está detrás de la web, sus antecedentes y posibles conflictos de interés.</span>
-                </label>
-                <label class="choice-pill">
-                  <input type="radio" name="p2" value="b">
-                  <span>Cuántos seguidores y compartidos tiene la publicación en redes sociales.</span>
-                </label>
-              </div>
+            <div class="verdict-bar" id="verdict-bar">
+              <button type="button" class="pixel-stamp-btn btn-reject" data-verdict="false">
+                ✖ BLOQUEAR CEBO
+              </button>
+              <button type="button" class="pixel-stamp-btn btn-approve" data-verdict="true">
+                ✔ APROBAR FUENTE
+              </button>
             </div>
 
-            <!-- Pregunta 3 -->
-            <div class="form-step-group">
-              <label class="question-title">3. El artículo menciona un "estudio científico". ¿Cómo verificas su validez real?</label>
-              <div class="options-row">
-                <label class="choice-pill">
-                  <input type="radio" name="p3" value="a" required>
-                  <span>Buscar la investigación original o la opinión de expertos independientes en el tema.</span>
-                </label>
-                <label class="choice-pill">
-                  <input type="radio" name="p3" value="b">
-                  <span>Confiar ciegamente porque incluye la palabra "científico" en el texto.</span>
-                </label>
-              </div>
+            <div class="feedback-drawer" id="feedback-drawer" style="display: none;">
+              <p class="feedback-title" id="feedback-title"></p>
+              <p class="feedback-text" id="feedback-text"></p>
+              <button type="button" class="pixel-next-btn" id="next-case-btn">SIGUIENTE EXPEDIENTE &gt;&gt;</button>
             </div>
+          </div>
 
-            <!-- Pregunta 4 -->
-            <div class="form-step-group">
-              <label class="question-title">4. ¿Qué indicador te alerta de que un sitio web carece de rigor informativo?</label>
-              <div class="options-row">
-                <label class="choice-pill">
-                  <input type="radio" name="p4" value="a" required>
-                  <span>Uso excesivo de emociones, urgencia comercial y ausencia de enlaces a fuentes.</span>
-                </label>
-                <label class="choice-pill">
-                  <input type="radio" name="p4" value="b">
-                  <span>Tener un fondo de pantalla oscuro y menús minimalistas en la interfaz.</span>
-                </label>
-              </div>
-            </div>
-
-            <!-- Pregunta 5 -->
-            <div class="form-step-group">
-              <label class="question-title">5. Tras completar tu lectura lateral, ¿cuál es la conclusión correcta?</label>
-              <div class="options-row">
-                <label class="choice-pill">
-                  <input type="radio" name="p5" value="a" required>
-                  <span>La fachada publicitaria no importa; lo que define la veracidad son los cimientos y datos contrastados.</span>
-                </label>
-                <label class="choice-pill">
-                  <input type="radio" name="p5" value="b">
-                  <span>Si la noticia es muy popular en internet, seguramente tiene algo de verdad.</span>
-                </label>
-              </div>
-            </div>
-
-            <button class="button-blue button-full" type="submit">Procesar mi análisis <span aria-hidden="true">→</span></button>
-          </form>
-
-          <div id="result-container" style="display: none; padding: 40px; text-align: center;"></div>
+          <div class="booth-gameover" id="booth-gameover" style="display: none;">
+            <span class="pixel-tag tag-green">TURNO FINALIZADO</span>
+            <h3 id="final-rank">EVALUACIÓN DE INSPECTOR</h3>
+            <p class="final-score-big" id="final-score-text">0 / 400 PTS</p>
+            <p class="final-summary" id="final-summary"></p>
+            <button type="button" class="pixel-next-btn" id="restart-game-btn">REINICIAR TURNO ↻</button>
+          </div>
         </div>
       </div>
     </section>
@@ -229,52 +207,222 @@
     </div>
   </footer>
 
-  <script>
-    document.getElementById('practice-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-
-      const correctas = {
-        "p1": "b",
-        "p2": "a",
-        "p3": "a",
-        "p4": "a",
-        "p5": "a"
-      };
-
-      let puntaje = 0;
-      let total = Object.keys(correctas).length;
-
-      for (let pregunta in correctas) {
-        const selected = document.querySelector(`input[name="${pregunta}"]:checked`);
-        if (selected && selected.value === correctas[pregunta]) {
-          puntaje++;
-        }
+<script>
+    const casosLateral = [
+      {
+        domain: "red-salud-abierta.org",
+        headline: "«Dormir 5 horas basta para consolidar memoria si se repasa de madrugada»",
+        claim: "Una nota cita un experimento universitario reciente donde un grupo rindió mejor tras madrugar repasando.",
+        isReliable: false,
+        avatarColor: "#f6ad55",
+        clues: {
+          author: "Registro externo: El medio es un blog de divulgación general con historial real de 6 años y redactores identificados.",
+          funding: "Registro externo: Recibe donaciones de lectores y publicidad contextual de plataformas educativas.",
+          source: "Registro externo: El estudio citado es una preimpresión preliminar de 14 participantes sin revisión por pares y con medición solo en una prueba corta.",
+          design: "Registro externo: Interfaz sobria tipo revista digital, sin banners intrusivos ni pop-ups."
+        },
+        explanation: "A pesar de tener un medio con trayectoria y diseño limpio, la fuente primaria es un borrador preliminar muy pequeño que no respalda generalizar una regla de sueño."
+      },
+      {
+        domain: "pulso-economico-regional.mx",
+        headline: "«Costo de la canasta básica sube 4.2% en el trimestre según registros oficiales»",
+        claim: "El reporte cruza precios minoristas de mercados locales con el índice oficial de precios al consumidor.",
+        isReliable: true,
+        avatarColor: "#68d391",
+        clues: {
+          author: "Registro externo: Colectivo de analistas con metodología pública y autores verificables en repositorios académicos.",
+          funding: "Registro externo: Sostenido por convenios con centros de investigación y fundaciones sin fines de lucro.",
+          source: "Registro externo: Las hojas de cálculo anexas coinciden con los microdatos públicos del trimestre y detallan el cálculo.",
+          design: "Registro externo: Página minimalista con gráficos estáticos y pocas imágenes."
+        },
+        explanation: "Es confiable: la metodología está abierta, los datos cuadran con fuentes oficiales verificables y no depende de intereses comerciales ocultos."
+      },
+      {
+        domain: "criterio-docente-hoy.com",
+        headline: "«Eliminar las tareas escolares duplica el aprendizaje autónomo en secundaria»",
+        claim: "El texto asegura que tres escuelas eliminaron las tareas y sus alumnos obtuvieron el doble de comprensión lectora.",
+        isReliable: false,
+        avatarColor: "#fc8181",
+        clues: {
+          author: "Registro externo: Sitio de opinión y consultoría pedagógica con trayectoria activa de 4 años.",
+          funding: "Registro externo: El autor principal ofrece asesorías pagadas y cursos bajo un enfoque de 'cero tareas'.",
+          source: "Registro externo: Las tres escuelas mencionadas aplicaron a la vez tutorías extra y cambio de horario; no hay grupo de control aislado.",
+          design: "Registro externo: Estética limpia y tono argumentativo calmado, sin signos de exclamación."
+        },
+        explanation: "Aunque el tono es calmado y hay un vínculo comercial evidente, el error clave está en atribuir todo el efecto a una sola medida cuando hubo otros cambios simultáneos."
+      },
+      {
+        domain: "archivo-tecnico-urbano.edu",
+        headline: "«Pavimento permeable reduce escorrentía superficial en lluvias intensas»",
+        claim: "Informe técnico compara tramos con mezcla drenante frente a asfalto convencional durante una temporada de lluvias.",
+        isReliable: true,
+        avatarColor: "#63b3ed",
+        clues: {
+          author: "Registro externo: Laboratorio de ingeniería vial vinculado a una universidad pública, con autores y datos de contacto institucionales.",
+          funding: "Registro externo: Parte del presupuesto provino de un fondo municipal y parte de un proveedor de agregados con cláusula de auditoría independiente.",
+          source: "Registro externo: Publica pluviometría, pendiente del terreno y protocolos de mantenimiento; señala que requiere limpieza periódica para no obstruirse.",
+          design: "Registro externo: Sitio institucional clásico con tablas técnicas extensas."
+        },
+        explanation: "Es confiable: a pesar de tener un patrocinio mixto, la auditoría independiente, los datos abiertos y la mención de limitaciones técnicas muestran rigor."
       }
+    ];
 
-      this.style.display = 'none';
-      const container = document.getElementById('result-container');
-      
-      const mensaje = puntaje >= 4
-        ? "¡Excelente trabajo! Has demostrado dominar los principios fundamentales de la lectura lateral y el contraste de fuentes."
-        : "Buen intento. Te sugerimos revisar las secciones anteriores del tutorial para afianzar tus criterios de búsqueda externa.";
+    let currentIdx = 0;
+    let score = 0;
+    let tabsRemaining = 3;
+    let usedDesignTab = false;
+    let roundLocked = false;
 
-      container.innerHTML = `
-        <p style="color: var(--accent-green); font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; margin-bottom: 10px;">EVALUACIÓN COMPLETADA</p>
-        <h3 style="color: #fff; font-size: 28px; margin-bottom: 15px; letter-spacing: -.03em;">Tu puntaje: ${puntaje} de ${total}</h3>
-        <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.6; margin-bottom: 30px;">${mensaje}</p>
-        <button type="button" class="button-blue" id="reset-quiz" style="width: 100%; cursor: pointer;">Intentar de nuevo</button>
+    const elCounter = document.getElementById("case-counter");
+    const elTabsLeft = document.getElementById("tabs-left");
+    const elScore = document.getElementById("score-display");
+    const elAvatar = document.getElementById("case-avatar");
+    const elDomain = document.getElementById("case-domain");
+    const elHeadline = document.getElementById("case-headline");
+    const elClaim = document.getElementById("case-claim");
+    const elScreen = document.getElementById("monitor-screen");
+    const elStamp = document.getElementById("stamp-overlay");
+    const elFeedback = document.getElementById("feedback-drawer");
+    const elFeedbackTitle = document.getElementById("feedback-title");
+    const elFeedbackText = document.getElementById("feedback-text");
+    const elVerdictBar = document.getElementById("verdict-bar");
+    const tabButtons = document.querySelectorAll(".pixel-tab-btn");
+
+    function renderPixelFace(color) {
+      elAvatar.innerHTML = `
+        <svg viewBox="0 0 16 16" width="56" height="56" shape-rendering="crispEdges">
+          <rect width="16" height="16" fill="#111827"/>
+          <rect x="2" y="2" width="12" height="12" fill="${color}"/>
+          <rect x="4" y="5" width="2" height="2" fill="#111827"/>
+          <rect x="10" y="5" width="2" height="2" fill="#111827"/>
+          <rect x="5" y="10" width="6" height="2" fill="#111827"/>
+          <rect x="1" y="1" width="14" height="1" fill="#ffffff" fill-opacity="0.25"/>
+        </svg>
       `;
-      container.style.display = 'block';
+    }
+
+    function updateMeters() {
+      const blocks = "■".repeat(tabsRemaining) + "□".repeat(3 - tabsRemaining);
+      elTabsLeft.textContent = `PESTAÑAS: ${blocks}`;
+      elScore.textContent = `PUNTOS: ${score}`;
+    }
+
+    function loadCase(index) {
+      const c = casosLateral[index];
+      tabsRemaining = 3;
+      usedDesignTab = false;
+      roundLocked = false;
+
+      elCounter.textContent = `EXPEDIENTE 0${index + 1} / 0${casosLateral.length}`;
+      elDomain.textContent = c.domain;
+      elHeadline.textContent = c.headline;
+      elClaim.textContent = c.claim;
+      renderPixelFace(c.avatarColor);
+      updateMeters();
+
+      elStamp.className = "stamp-overlay";
+      elStamp.textContent = "";
+      elFeedback.style.display = "none";
+      elVerdictBar.style.display = "grid";
+      elScreen.innerHTML = `<p class="screen-placeholder">&gt; Selecciona hasta 3 pestañas externas antes de emitir tu veredicto...</p>`;
+
+      tabButtons.forEach(btn => {
+        btn.disabled = false;
+        btn.classList.remove("tab-used");
+      });
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (roundLocked || tabsRemaining <= 0 || btn.classList.contains("tab-used")) return;
+
+        const clueKey = btn.getAttribute("data-clue");
+        const c = casosLateral[currentIdx];
+
+        btn.classList.add("tab-used");
+        btn.disabled = true;
+        tabsRemaining--;
+        if (clueKey === "design") usedDesignTab = true;
+        updateMeters();
+
+        const isDesign = clueKey === "design";
+        elScreen.innerHTML = `
+          <p class="screen-log ${isDesign ? 'log-warn' : 'log-ok'}">${c.clues[clueKey]}</p>
+        `;
+
+        if (tabsRemaining === 0) {
+          tabButtons.forEach(b => b.disabled = true);
+        }
+      });
     });
 
-    document.addEventListener('click', function(e) {
-      if (e && e.target && e.target.id === 'reset-quiz') {
-        const form = document.getElementById('practice-form');
-        form.reset();
-        form.style.display = 'block';
-        document.getElementById('result-container').style.display = 'none';
+    document.querySelectorAll(".pixel-stamp-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (roundLocked) return;
+        roundLocked = true;
+
+        const userSaysReliable = btn.getAttribute("data-verdict") === "true";
+        const c = casosLateral[currentIdx];
+        const isCorrect = userSaysReliable === c.isReliable;
+        const investigatedExternally = tabsRemaining < 3;
+
+        elVerdictBar.style.display = "none";
+        tabButtons.forEach(b => b.disabled = true);
+
+        elStamp.textContent = userSaysReliable ? "APROBADO" : "BLOQUEADO";
+        elStamp.className = `stamp-overlay show-stamp ${userSaysReliable ? "stamp-green" : "stamp-red"}`;
+
+        if (isCorrect) {
+          let earned = investigatedExternally ? 100 : 40;
+          if (usedDesignTab) earned -= 25;
+          if (earned < 10) earned = 10;
+          score += earned;
+          elFeedbackTitle.textContent = investigatedExternally
+            ? `✔ VEREDICTO ACERTADO (+${earned} PTS)`
+            : `✔ ACERTASTE SIN CONSULTAR AFUERA (+${earned} PTS)`;
+          elFeedbackTitle.style.color = "var(--accent-green)";
+        } else {
+          elFeedbackTitle.textContent = "✖ VEREDICTO INCORRECTO (+0 PTS)";
+          elFeedbackTitle.style.color = "#fc8181";
+        }
+
+        updateMeters();
+        elFeedbackText.textContent = c.explanation;
+        elFeedback.style.display = "block";
+      });
+    });
+
+    document.getElementById("next-case-btn").addEventListener("click", () => {
+      currentIdx++;
+      if (currentIdx < casosLateral.length) {
+        loadCase(currentIdx);
+      } else {
+        document.getElementById("booth-desk").style.display = "none";
+        const gameOver = document.getElementById("booth-gameover");
+        gameOver.style.display = "block";
+        document.getElementById("final-score-text").textContent = `${score} / ${casosLateral.length * 100} PTS`;
+
+        const rank = score >= 320
+          ? "INSPECTOR LATERAL EXPERTO"
+          : score >= 200
+            ? "ANALISTA EN ENTRENAMIENTO"
+            : "LECTURA POR SUPERFICIE";
+        document.getElementById("final-rank").textContent = rank;
+        document.getElementById("final-summary").textContent = score >= 320
+          ? "Supiste cruzar evidencias, identificar límites metodológicos y no dejarte llevar por la apariencia."
+          : "Los casos reales rara vez son blancos o negros a simple vista: revisa la evidencia primaria y el contexto antes de sellar.";
       }
     });
+
+    document.getElementById("restart-game-btn").addEventListener("click", () => {
+      currentIdx = 0;
+      score = 0;
+      document.getElementById("booth-gameover").style.display = "none";
+      document.getElementById("booth-desk").style.display = "block";
+      loadCase(0);
+    });
+
+    loadCase(0);
   </script>
 
 </body>
