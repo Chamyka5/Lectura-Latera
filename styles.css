@@ -275,7 +275,7 @@ h1 {
   max-width: 790px; 
   margin: 22px 0 18px; 
   color: #fff; 
-  font-size: clamp(60px, 7.5vw, 97.5px); 
+  font-size: clamp(45px, 7vw, 78px); 
   font-weight: 800; 
   letter-spacing: -.05em; 
   line-height: 1.05; 
@@ -285,7 +285,7 @@ h1 {
   max-width: 590px; 
   margin-bottom: 30px; 
   color: var(--text-secondary); 
-  font-size: 18.75px; 
+  font-size: 18px; 
   line-height: 1.7; 
 }
 
